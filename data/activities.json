@@ -1,0 +1,149 @@
+[
+    {
+        "id": "wilpattu",
+        "title": "Wilpattu National Park Safari Tours",
+        "tag": "Safari",
+        "icon": "fa-solid fa-truck-monster",
+        "badge_bg": "bg-emerald-600",
+        "badge_color": "text-white",
+        "image": "assets/images/act-wilpattu-hd.jpg",
+        "local_image": "assets/images/act-wilpattu-hd.jpg",
+        "short_desc": "Witness majestic leopards, sloth bears, elephants and exotic birds in Sri Lanka's largest national park.",
+        "duration": "Half Day / Full Day",
+        "price": "From $45 / person",
+        "full_desc": "Witness majestic leopards, sloth bears, elephants and exotic birds in Sri Lanka's largest national park. Enjoy a seamless, guided travel adventure with our local English-speaking drivers, verified safety standards, and personalized Kalpitiya hospitality.",
+        "highlights": [
+            "Hotel Pickup & Drop-off Available",
+            "Local Expert Driver / Guide",
+            "Safety Equipment Provided",
+            "Flexible Schedule"
+        ],
+        "whatsapp_msg": "Hello Tuk Tuk Kalpitiya! I want to book: Wilpattu National Park Safari Tours"
+    },
+    {
+        "id": "city-tour-kayak",
+        "title": "Tuk Tuk City Tour Around Kalpitiya with Kayaking",
+        "tag": "Adventure",
+        "icon": "fa-solid fa-car-side",
+        "badge_bg": "bg-amber-500",
+        "badge_color": "text-white",
+        "image": "assets/images/act-city-tour-hd.jpg",
+        "local_image": "assets/images/act-city-tour-hd.jpg",
+        "short_desc": "Ride through fishing villages, salt pans, and historic Dutch forts, followed by tranquil lagoon kayaking.",
+        "duration": "3 - 4 Hours",
+        "price": "From $25 / person",
+        "full_desc": "Ride through fishing villages, salt pans, and historic Dutch forts, followed by tranquil lagoon kayaking. Enjoy a seamless, guided travel adventure with our local English-speaking drivers, verified safety standards, and personalized Kalpitiya hospitality.",
+        "highlights": [
+            "Hotel Pickup & Drop-off Available",
+            "Local Expert Driver / Guide",
+            "Safety Equipment Provided",
+            "Flexible Schedule"
+        ],
+        "whatsapp_msg": "Hello Tuk Tuk Kalpitiya! I want to book: Tuk Tuk City Tour Around Kalpitiya with Kayaking"
+    },
+    {
+        "id": "round-tours",
+        "title": "Tuk Tuk Transportation & Sri Lanka Round Tours",
+        "tag": "Transport",
+        "icon": "fa-solid fa-map-location-dot",
+        "badge_bg": "bg-teal-600",
+        "badge_color": "text-white",
+        "image": "assets/images/act-round-tours-hd.jpg",
+        "local_image": "assets/images/act-round-tours-hd.jpg",
+        "short_desc": "Cross-island customized Tuk Tuk journeys, airport transfers to Colombo, Negombo, Sigiriya, and Ella.",
+        "duration": "Custom Itinerary",
+        "price": "Best Rates Guaranteed",
+        "full_desc": "Cross-island customized Tuk Tuk journeys, airport transfers to Colombo, Negombo, Sigiriya, and Ella. Enjoy a seamless, guided travel adventure with our local English-speaking drivers, verified safety standards, and personalized Kalpitiya hospitality.",
+        "highlights": [
+            "Hotel Pickup & Drop-off Available",
+            "Local Expert Driver / Guide",
+            "Safety Equipment Provided",
+            "Flexible Schedule"
+        ],
+        "whatsapp_msg": "Hello Tuk Tuk Kalpitiya! I want to book: Tuk Tuk Transportation & Sri Lanka Round Tours"
+    },
+    {
+        "id": "dolphins",
+        "title": "Dolphin & Whale Watching",
+        "tag": "Ocean",
+        "icon": "fa-solid fa-water",
+        "badge_bg": "bg-sky-500",
+        "badge_color": "text-white",
+        "image": "assets/images/act-dolphins-hd.jpg",
+        "local_image": "assets/images/act-dolphins-hd.jpg",
+        "short_desc": "Encounter super-pods of hundreds of acrobatic spinner dolphins and graceful blue whales in Kalpitiya waters.",
+        "duration": "2 - 3 Hours",
+        "price": "From $35 / person",
+        "full_desc": "Encounter super-pods of hundreds of acrobatic spinner dolphins and graceful blue whales in Kalpitiya waters. Enjoy a seamless, guided travel adventure with our local English-speaking drivers, verified safety standards, and personalized Kalpitiya hospitality.",
+        "highlights": [
+            "Hotel Pickup & Drop-off Available",
+            "Local Expert Driver / Guide",
+            "Safety Equipment Provided",
+            "Flexible Schedule"
+        ],
+        "whatsapp_msg": "Hello Tuk Tuk Kalpitiya! I want to book: Dolphin & Whale Watching"
+    },
+    {
+        "id": "lagoon-tours",
+        "title": "Boat Lagoon Tours Activities",
+        "tag": "Lagoon",
+        "icon": "fa-solid fa-ship",
+        "badge_bg": "bg-blue-600",
+        "badge_color": "text-white",
+        "image": "assets/images/act-lagoon-hd.jpg",
+        "local_image": "assets/images/act-lagoon-hd.jpg",
+        "short_desc": "Scenic boat cruise through lush mangroves, remote sandbanks, and tranquil bird-nesting islands.",
+        "duration": "2 Hours",
+        "price": "From $20 / person",
+        "full_desc": "Scenic boat cruise through lush mangroves, remote sandbanks, and tranquil bird-nesting islands. Enjoy a seamless, guided travel adventure with our local English-speaking drivers, verified safety standards, and personalized Kalpitiya hospitality.",
+        "highlights": [
+            "Hotel Pickup & Drop-off Available",
+            "Local Expert Driver / Guide",
+            "Safety Equipment Provided",
+            "Flexible Schedule"
+        ],
+        "whatsapp_msg": "Hello Tuk Tuk Kalpitiya! I want to book: Boat Lagoon Tours Activities"
+    },
+    {
+        "id": "scooter-rental",
+        "title": "Scooter Rental Kalpitiya",
+        "tag": "Rental",
+        "icon": "fa-solid fa-motorcycle",
+        "badge_bg": "bg-purple-600",
+        "badge_color": "text-white",
+        "image": "assets/images/act-scooter-hd.jpg",
+        "local_image": "assets/images/act-scooter-hd.jpg",
+        "short_desc": "Freedom to explore secret kite spots, beaches, and local cafes at your own pace with well-maintained scooters.",
+        "duration": "Daily / Weekly",
+        "price": "From $8 / day",
+        "full_desc": "Freedom to explore secret kite spots, beaches, and local cafes at your own pace with well-maintained scooters. Enjoy a seamless, guided travel adventure with our local English-speaking drivers, verified safety standards, and personalized Kalpitiya hospitality.",
+        "highlights": [
+            "Hotel Pickup & Drop-off Available",
+            "Local Expert Driver / Guide",
+            "Safety Equipment Provided",
+            "Flexible Schedule"
+        ],
+        "whatsapp_msg": "Hello Tuk Tuk Kalpitiya! I want to book: Scooter Rental Kalpitiya"
+    },
+    {
+        "id": "island-camping",
+        "title": "Island Camping Tent Activities",
+        "tag": "Camping",
+        "icon": "fa-solid fa-campground",
+        "badge_bg": "bg-emerald-600",
+        "badge_color": "text-white",
+        "image": "assets/images/act-camping-hd.jpg",
+        "local_image": "assets/images/act-camping-hd.jpg",
+        "short_desc": "Magical overnight island camping with BBQ dinner, crackling bonfire, stargazing, and sunrise breakfast.",
+        "duration": "Overnight (2D/1N)",
+        "price": "From $50 / person",
+        "full_desc": "Magical overnight island camping with BBQ dinner, crackling bonfire, stargazing, and sunrise breakfast. Enjoy a seamless, guided travel adventure with our local English-speaking drivers, verified safety standards, and personalized Kalpitiya hospitality.",
+        "highlights": [
+            "Hotel Pickup & Drop-off Available",
+            "Local Expert Driver / Guide",
+            "Safety Equipment Provided",
+            "Flexible Schedule"
+        ],
+        "whatsapp_msg": "Hello Tuk Tuk Kalpitiya! I want to book: Island Camping Tent Activities"
+    }
+]

@@ -1,0 +1,71 @@
+[
+    {
+        "id": 1,
+        "image": "assets/uploads/banner_1796023202_3856.png",
+        "fallback_image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80",
+        "title_script": "Explore Kalpitiya",
+        "title_sub": "& Beyond by",
+        "title_highlight": "Tuk Tuk",
+        "tagline": [
+            "Safari",
+            "Ocean Adventure",
+            "Lagoon Tours",
+            "Island Camping",
+            "Round Tours"
+        ],
+        "button_text": "Book an Activity",
+        "button_link": "#activities",
+        "tuktuk_badge": "assets/images/hero-tuktuk.jpg"
+    },
+    {
+        "id": 2,
+        "image": "assets/uploads/banner_1796023294_4222.png",
+        "fallback_image": "assets/images/act-dolphins.jpg",
+        "title_script": "Dolphin Watching",
+        "title_sub": "& Ocean Safaris by",
+        "title_highlight": "Speedboat",
+        "tagline": [
+            "Spinner Dolphins",
+            "Blue Whales",
+            "Coral Snorkeling",
+            "Lagoon Cruises"
+        ],
+        "button_text": "Explore Safaris",
+        "button_link": "#activities",
+        "tuktuk_badge": "assets/images/act-dolphins.jpg"
+    },
+    {
+        "id": 3,
+        "image": "assets/uploads/banner_1796023329_2800.png",
+        "fallback_image": "assets/images/act-wilpattu.jpg",
+        "title_script": "Wilpattu Wildlife",
+        "title_sub": "& Nature Safaris with",
+        "title_highlight": "Local Guides",
+        "tagline": [
+            "Spotted Leopards",
+            "Asian Elephants",
+            "Sloth Bears",
+            "Exotic Birds"
+        ],
+        "button_text": "Book Wilpattu Tour",
+        "button_link": "#activities",
+        "tuktuk_badge": "assets/images/act-wilpattu.jpg"
+    },
+    {
+        "id": 4,
+        "image": "assets/uploads/banner_1796023369_7172.png",
+        "fallback_image": "assets/images/act-camping.jpg",
+        "title_script": "Beachside Camping",
+        "title_sub": "& Island Nights with",
+        "title_highlight": "Bonfire & BBQ",
+        "tagline": [
+            "Island Tents",
+            "Lagoon Kayaking",
+            "Sunset Views",
+            "Stargazing"
+        ],
+        "button_text": "Reserve a Tent",
+        "button_link": "#activities",
+        "tuktuk_badge": "assets/images/act-camping.jpg"
+    }
+]
