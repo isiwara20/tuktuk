@@ -135,7 +135,9 @@ require_once __DIR__ . '/includes/header.php';
         <!-- Sliding Activities Track -->
         <div id="activities-slider" class="flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory py-2 px-1">
             <?php foreach ($activities as $act): 
-                $img = !empty($act['local_image']) ? $act['local_image'] : ($act['image'] ?? '');
+                $actImages = get_activity_images($act);
+                $img = $actImages[0] ?? '';
+                $photoCount = count($actImages);
             ?>
                 <div class="activity-card-trigger experience-card flex-shrink-0 w-[80vw] sm:w-[310px] lg:w-[330px] snap-start relative rounded-2xl overflow-hidden bg-slate-900 shadow-md group h-64 sm:h-72 cursor-pointer"
                      data-id="<?= htmlspecialchars($act['id'] ?? '') ?>">
@@ -170,8 +172,13 @@ require_once __DIR__ . '/includes/header.php';
                             <h3 class="text-white font-bold text-sm sm:text-base leading-snug drop-shadow-sm line-clamp-2 mt-0.5">
                                 <?= htmlspecialchars($act['title']) ?>
                             </h3>
-                            <p class="text-[11px] text-slate-300 font-medium mt-1">
-                                <i class="fa-regular fa-clock mr-1 text-slate-400"></i><?= htmlspecialchars($act['duration'] ?? '') ?>
+                            <p class="text-[11px] text-slate-300 font-medium mt-1 flex items-center gap-2.5">
+                                <span><i class="fa-regular fa-clock mr-1 text-slate-400"></i><?= htmlspecialchars($act['duration'] ?? '') ?></span>
+                                <?php if ($photoCount > 1): ?>
+                                    <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/15 text-white text-[10px] font-semibold">
+                                        <i class="fa-regular fa-images"></i> <?= $photoCount ?>
+                                    </span>
+                                <?php endif; ?>
                             </p>
                         </div>
                         <button class="arrow-btn w-9 h-9 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center text-sm flex-shrink-0 transition-all duration-300 shadow group-hover:bg-red-600"

@@ -18,7 +18,11 @@
             "Safety Equipment Provided",
             "Flexible Schedule"
         ],
-        "whatsapp_msg": "Hello Tuk Tuk Kalpitiya! I want to book: Wilpattu National Park Safari Tours"
+        "whatsapp_msg": "Hello Tuk Tuk Kalpitiya! I want to book: Wilpattu National Park Safari Tours",
+        "images": [
+            "assets/images/act-wilpattu-hd.jpg",
+            "assets/uploads/act_1796214000_5255.jpg"
+        ]
     },
     {
         "id": "city-tour-kayak",

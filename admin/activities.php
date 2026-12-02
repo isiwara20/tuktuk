@@ -30,25 +30,51 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $short_desc = trim($_POST['short_desc'] ?? '');
     $full_desc = trim($_POST['full_desc'] ?? '');
     $whatsapp_msg = trim($_POST['whatsapp_msg'] ?? '');
-    $image_url = trim($_POST['image_url'] ?? '');
+    $image_urls_raw = trim($_POST['image_urls'] ?? '');
     $highlights_raw = trim($_POST['highlights'] ?? '');
 
     $highlights = array_filter(array_map('trim', explode("\n", str_replace("\r", "", $highlights_raw))));
 
-    // Handle Image Upload
-    $finalImage = $image_url;
-    if (isset($_FILES['activity_file']) && $_FILES['activity_file']['error'] === UPLOAD_ERR_OK) {
-        $uploaded = handle_image_upload($_FILES['activity_file'], 'act');
-        if ($uploaded) {
-            $finalImage = $uploaded;
+    // Collect kept existing images (in order), newly uploaded files, and pasted URLs
+    $existingImages = [];
+    if (!empty($_POST['existing_images']) && is_array($_POST['existing_images'])) {
+        foreach ($_POST['existing_images'] as $img) {
+            $img = trim((string)$img);
+            if ($img !== '') {
+                $existingImages[] = $img;
+            }
         }
     }
 
+    $uploadedImages = [];
+    if (isset($_FILES['activity_files'])) {
+        $uploadedImages = handle_multi_image_upload($_FILES['activity_files'], 'act');
+    } elseif (isset($_FILES['activity_file']) && $_FILES['activity_file']['error'] === UPLOAD_ERR_OK) {
+        $uploaded = handle_image_upload($_FILES['activity_file'], 'act');
+        if ($uploaded) {
+            $uploadedImages[] = $uploaded;
+        }
+    }
+
+    $pastedUrls = [];
+    if ($image_urls_raw !== '') {
+        foreach (explode("\n", str_replace("\r", "", $image_urls_raw)) as $line) {
+            $line = trim($line);
+            if ($line !== '') {
+                $pastedUrls[] = $line;
+            }
+        }
+    }
+
+    $allImages = array_values(array_unique(array_merge($existingImages, $uploadedImages, $pastedUrls)));
+
     if (empty($title)) {
         $error = "Activity title is required.";
-    } elseif (empty($finalImage) && $action === 'new') {
-        $error = "Please provide an image or upload a photo for this activity.";
+    } elseif (empty($allImages)) {
+        $error = "Please provide at least one image (upload photos or enter image URLs) for this activity.";
     } else {
+        $primaryImage = $allImages[0];
+
         if ($action === 'edit' && $editId !== null) {
             foreach ($activities as &$act) {
                 if (($act['id'] ?? '') === $editId) {
@@ -62,10 +88,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $act['full_desc'] = $full_desc ?: $short_desc;
                     $act['highlights'] = !empty($highlights) ? $highlights : ['Local English Guide', 'Flexible Pickup'];
                     $act['whatsapp_msg'] = $whatsapp_msg ?: ("Hello Tuk Tuk Kalpitiya! I want to book: " . $title);
-                    if (!empty($finalImage)) {
-                        $act['image'] = $finalImage;
-                        $act['local_image'] = $finalImage;
-                    }
+                    $act['image'] = $primaryImage;
+                    $act['local_image'] = $primaryImage;
+                    $act['images'] = $allImages;
                     break;
                 }
             }
@@ -82,8 +107,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'icon' => $icon,
                 'badge_bg' => $badge_bg,
                 'badge_color' => 'text-white',
-                'image' => $finalImage,
-                'local_image' => $finalImage,
+                'image' => $primaryImage,
+                'local_image' => $primaryImage,
+                'images' => $allImages,
                 'short_desc' => $short_desc,
                 'full_desc' => $full_desc ?: $short_desc,
                 'duration' => $duration,
@@ -213,29 +239,56 @@ require_once __DIR__ . '/header.php';
                     </div>
                 </div>
 
-                <!-- Image Upload & URL Options -->
-                <div class="space-y-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700">Activity Card Photo *</label>
-                    
-                    <?php if (!empty($editItem['local_image']) || !empty($editItem['image'])): 
-                        $img = !empty($editItem['local_image']) ? $editItem['local_image'] : $editItem['image'];
-                        $imgPreview = str_starts_with($img, 'http') ? $img : '../' . $img;
+                <!-- Multiple Image Upload & URL Options -->
+                <div class="space-y-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700">Activity Photos (Multiple Allowed) *</label>
+                        <span class="text-[11px] text-slate-500">First image is used as the cover photo on the homepage card.</span>
+                    </div>
+
+                    <?php
+                    $existingImagesList = $editItem ? get_activity_images($editItem) : [];
+                    if (!empty($existingImagesList)):
                     ?>
-                        <div class="flex items-center gap-4 mb-2">
-                            <img src="<?= htmlspecialchars($imgPreview) ?>" alt="Current preview" class="w-24 h-16 object-cover rounded-lg border border-slate-300 shadow-sm">
-                            <span class="text-xs text-slate-500">Current activity image</span>
+                        <div class="space-y-2">
+                            <span class="block text-[11px] font-semibold text-slate-600">Current Photos (<?= count($existingImagesList) ?>)</span>
+                            <div id="existing-images-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <?php foreach ($existingImagesList as $imgIdx => $img):
+                                    $imgPreview = str_starts_with($img, 'http') ? $img : '../' . $img;
+                                ?>
+                                    <div class="existing-img-card relative group rounded-xl overflow-hidden border border-slate-300 bg-white shadow-sm">
+                                        <input type="hidden" name="existing_images[]" value="<?= htmlspecialchars($img) ?>">
+                                        <div class="aspect-[4/3] bg-slate-900 overflow-hidden">
+                                            <img src="<?= htmlspecialchars($imgPreview) ?>" alt="Activity photo" class="w-full h-full object-cover">
+                                        </div>
+                                        <span class="cover-badge absolute top-1.5 left-1.5 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold shadow <?= $imgIdx === 0 ? '' : 'hidden' ?>">
+                                            Cover
+                                        </span>
+                                        <div class="p-1.5 flex items-center justify-between gap-1 bg-white border-t border-slate-100">
+                                            <button type="button" class="set-cover-btn text-[10px] font-bold text-slate-600 hover:text-emerald-700 px-1.5 py-0.5 rounded hover:bg-emerald-50 transition <?= $imgIdx === 0 ? 'opacity-40 pointer-events-none' : '' ?>" title="Make Cover Photo">
+                                                <i class="fa-solid fa-star text-amber-500 mr-0.5"></i> Cover
+                                            </button>
+                                            <button type="button" class="remove-existing-img-btn text-[10px] font-bold text-red-600 hover:text-white hover:bg-red-600 px-2 py-0.5 rounded transition" title="Remove Photo">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
                         </div>
                     <?php endif; ?>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                         <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Upload New Photo</label>
-                            <input type="file" name="activity_file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-red-50 file:text-red-700 hover:file:bg-red-100 cursor-pointer">
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Upload Multiple Photos</label>
+                            <input type="file" id="activity-files-input" name="activity_files[]" accept="image/*" multiple class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-red-50 file:text-red-700 hover:file:bg-red-100 cursor-pointer">
+                            <p class="text-[10px] text-slate-400 mt-1">Hold Ctrl/Cmd (or select multiple on mobile) to upload several photos at once.</p>
+                            <div id="new-images-preview" class="grid grid-cols-3 gap-2 mt-2 hidden"></div>
                         </div>
                         <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Or Image URL</label>
-                            <input type="text" name="image_url" value="<?= htmlspecialchars($editItem['image'] ?? '') ?>" placeholder="assets/images/... or https://..." 
-                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-red-500 text-xs">
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Or Add Image URLs / Paths (One per line)</label>
+                            <textarea name="image_urls" rows="3" placeholder="assets/images/act-wilpattu-hd.jpg&#10;https://example.com/photo2.jpg" 
+                                      class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-red-500 text-xs font-mono"><?= htmlspecialchars($_POST['image_urls'] ?? '') ?></textarea>
                         </div>
                     </div>
                 </div>
@@ -312,8 +365,10 @@ require_once __DIR__ . '/header.php';
                     </thead>
                     <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
                         <?php foreach ($activities as $act): 
-                            $img = !empty($act['local_image']) ? $act['local_image'] : ($act['image'] ?? '');
+                            $actImages = get_activity_images($act);
+                            $img = $actImages[0] ?? '';
                             $imgSrc = str_starts_with($img, 'http') ? $img : '../' . $img;
+                            $photoCount = count($actImages);
                         ?>
                             <tr class="hover:bg-slate-50/70 transition">
                                 <td class="p-4">
@@ -322,6 +377,11 @@ require_once __DIR__ . '/header.php';
                                         <span class="absolute top-1 left-1 w-5 h-5 rounded-md <?= $act['badge_bg'] ?? 'bg-red-600' ?> text-white flex items-center justify-center text-[10px]">
                                             <i class="<?= $act['icon'] ?? 'fa-solid fa-compass' ?>"></i>
                                         </span>
+                                        <?php if ($photoCount > 1): ?>
+                                            <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/75 text-white text-[9px] font-bold flex items-center gap-0.5">
+                                                <i class="fa-regular fa-images"></i> <?= $photoCount ?>
+                                            </span>
+                                        <?php endif; ?>
                                     </div>
                                 </td>
                                 <td class="p-4">
@@ -354,5 +414,71 @@ require_once __DIR__ . '/header.php';
     </div>
 
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const existingGrid = document.getElementById('existing-images-grid');
+    if (existingGrid) {
+        const refreshCoverBadges = () => {
+            const cards = existingGrid.querySelectorAll('.existing-img-card');
+            cards.forEach((card, idx) => {
+                const badge = card.querySelector('.cover-badge');
+                const coverBtn = card.querySelector('.set-cover-btn');
+                if (badge) badge.classList.toggle('hidden', idx !== 0);
+                if (coverBtn) {
+                    coverBtn.classList.toggle('opacity-40', idx === 0);
+                    coverBtn.classList.toggle('pointer-events-none', idx === 0);
+                }
+            });
+        };
+
+        existingGrid.addEventListener('click', (e) => {
+            const removeBtn = e.target.closest('.remove-existing-img-btn');
+            if (removeBtn) {
+                const card = removeBtn.closest('.existing-img-card');
+                if (card) {
+                    card.remove();
+                    refreshCoverBadges();
+                }
+                return;
+            }
+
+            const coverBtn = e.target.closest('.set-cover-btn');
+            if (coverBtn) {
+                const card = coverBtn.closest('.existing-img-card');
+                if (card && existingGrid.firstElementChild !== card) {
+                    existingGrid.prepend(card);
+                    refreshCoverBadges();
+                }
+            }
+        });
+    }
+
+    const fileInput = document.getElementById('activity-files-input');
+    const previewContainer = document.getElementById('new-images-preview');
+    if (fileInput && previewContainer) {
+        fileInput.addEventListener('change', () => {
+            previewContainer.innerHTML = '';
+            const files = Array.from(fileInput.files || []);
+            if (!files.length) {
+                previewContainer.classList.add('hidden');
+                return;
+            }
+            previewContainer.classList.remove('hidden');
+            files.forEach(file => {
+                if (!file.type.startsWith('image/')) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const thumb = document.createElement('div');
+                    thumb.className = 'aspect-[4/3] rounded-lg overflow-hidden border border-slate-300 bg-slate-900';
+                    thumb.innerHTML = `<img src="${ev.target.result}" alt="Preview" class="w-full h-full object-cover">`;
+                    previewContainer.appendChild(thumb);
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+    }
+});
+</script>
 
 <?php require_once __DIR__ . '/footer.php'; ?>

@@ -94,3 +94,57 @@ function handle_image_upload($file, $prefix = 'img') {
 
     return null;
 }
+
+/**
+ * Handle multiple file uploads from an <input type="file" multiple> field.
+ * Returns an array of successfully uploaded relative paths.
+ */
+function handle_multi_image_upload($files, $prefix = 'img') {
+    $uploaded = [];
+    if (!isset($files['name']) || !is_array($files['name'])) {
+        return $uploaded;
+    }
+
+    $count = count($files['name']);
+    for ($i = 0; $i < $count; $i++) {
+        if (($files['error'][$i] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+            continue;
+        }
+        $singleFile = [
+            'name' => $files['name'][$i],
+            'type' => $files['type'][$i] ?? '',
+            'tmp_name' => $files['tmp_name'][$i],
+            'error' => $files['error'][$i],
+            'size' => $files['size'][$i] ?? 0,
+        ];
+        $path = handle_image_upload($singleFile, $prefix);
+        if ($path) {
+            $uploaded[] = $path;
+        }
+    }
+
+    return $uploaded;
+}
+
+/**
+ * Return normalized unique list of images for an activity record.
+ */
+function get_activity_images($activity) {
+    $images = [];
+    if (!empty($activity['images']) && is_array($activity['images'])) {
+        foreach ($activity['images'] as $img) {
+            $img = trim((string)$img);
+            if ($img !== '' && !in_array($img, $images, true)) {
+                $images[] = $img;
+            }
+        }
+    }
+    if (empty($images)) {
+        $fallback = !empty($activity['local_image']) ? $activity['local_image'] : ($activity['image'] ?? '');
+        $fallback = trim((string)$fallback);
+        if ($fallback !== '') {
+            $images[] = $fallback;
+        }
+    }
+    return $images;
+}

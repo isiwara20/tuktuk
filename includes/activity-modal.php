@@ -7,13 +7,26 @@
             <i class="fa-solid fa-xmark text-sm"></i>
         </button>
 
-        <!-- Top Header Image with Badge -->
-        <div class="relative aspect-[16/9] w-full bg-slate-900 overflow-hidden">
-            <img id="modal-act-img" src="" alt="Tour Image" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
+        <!-- Top Header Image Slider with Badge -->
+        <div id="modal-act-gallery-wrap" class="relative aspect-[16/9] w-full bg-slate-900 overflow-hidden select-none">
+            <img id="modal-act-img" src="" alt="Tour Image" class="w-full h-full object-cover transition-opacity duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent pointer-events-none"></div>
+
+            <!-- Photo Counter Badge (shown when multiple images) -->
+            <span id="modal-act-counter" class="hidden absolute top-4 left-4 z-20 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-bold border border-white/15">
+                1 / 1
+            </span>
+
+            <!-- Prev / Next Gallery Arrows (shown when multiple images) -->
+            <button id="modal-act-prev" type="button" class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/55 hover:bg-red-600 text-white flex items-center justify-center transition shadow-lg border border-white/15" aria-label="Previous photo">
+                <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button id="modal-act-next" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/55 hover:bg-red-600 text-white flex items-center justify-center transition shadow-lg border border-white/15" aria-label="Next photo">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
             
             <!-- Category Tag & Price on Image -->
-            <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3 text-white">
+            <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3 text-white pointer-events-none">
                 <div>
                     <span id="modal-act-tag" class="px-2.5 py-1 rounded-md bg-amber-400 text-slate-950 font-extrabold text-[10px] uppercase tracking-wider"></span>
                     <h3 id="modal-act-title" class="text-xl sm:text-2xl font-extrabold font-heading mt-1 leading-tight text-white drop-shadow"></h3>
@@ -23,6 +36,11 @@
                     <span id="modal-act-duration" class="text-[11px] text-slate-300 font-medium block"></span>
                 </div>
             </div>
+        </div>
+
+        <!-- Thumbnail Strip (shown when multiple images) -->
+        <div id="modal-act-thumbs" class="hidden px-6 pt-4 flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <!-- Populated dynamically -->
         </div>
 
         <!-- Content Body -->
